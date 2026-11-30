@@ -591,13 +591,14 @@
           </div>
 
           <h3 class="sub-h">Embedded, signal processing &amp; autonomous driving</h3>
-          <p class="section-intro">STM32 and ESP32 firmware built around real peripherals (timers, DMA, ADC, DAC, PWM,
-            Wi-Fi) with FreeRTOS where it fits; MATLAB signal-processing projects that also run in GNU Octave; and Python
+          <p class="section-intro">nRF52 power-system firmware with Zephyr and BLE; STM32 and ESP32 firmware built around real peripherals (timers,
+            DMA, ADC, DAC, PWM, Wi-Fi) with FreeRTOS where it fits; MATLAB signal-processing projects that also run in GNU Octave; and Python
             simulations for autonomous driving. Every project has tests, continuous integration and a README that explains
             the design, the measurements and how to run it.</p>
 
           <div class="filters" role="group" aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true">All (21)</button>
+            <button type="button" data-filter="all" aria-pressed="true">All (22)</button>
+            <button type="button" data-filter="power" aria-pressed="false">nRF52 · power systems (1)</button>
             <button type="button" data-filter="dsp" aria-pressed="false">STM32 · instruments &amp; DSP (4)</button>
             <button type="button" data-filter="rtos" aria-pressed="false">STM32 · FreeRTOS (3)</button>
             <button type="button" data-filter="esp32" aria-pressed="false">ESP32 · Wi-Fi &amp; IoT (6)</button>
@@ -606,6 +607,17 @@
           </div>
 
           <div class="projects">
+            <article class="proj" data-cat="power">
+              <a class="shot" href="https://github.com/FaizanSSDQ/Embedded-Power-Systems/tree/main/field-sensor-power-hub"><img src="assets/projects/power-fieldpower.webp" alt="Battery state of charge over 96 hours in the field" loading="lazy"></a>
+              <div class="body">
+                <div class="board">nRF52840 · TP4586 · Power</div>
+                <h3><a href="https://github.com/FaizanSSDQ/Embedded-Power-Systems/tree/main/field-sensor-power-hub">FieldPower: BLE Field Sensor Power Hub</a></h3>
+                <p>Powers two 5 V field sensors on their own schedules from a solar-charged Li-ion cell: rail sequencing, inrush blanking, three protection layers, exponential back-off, SoC-based load shedding and BLE control.</p>
+                <div class="tags"><span class="tag">Zephyr</span><span class="tag">TP4586 + INA3221</span><span class="tag">Coulomb counting</span><span class="tag">BLE GATT</span></div>
+                <div class="foot"><span class="facts"><span><b>410</b> host checks</span><span><b>96 h</b> field sim</span></span><a href="https://github.com/FaizanSSDQ/Embedded-Power-Systems/tree/main/field-sensor-power-hub">Code &amp; docs →</a></div>
+              </div>
+            </article>
+
             <article class="proj" data-cat="dsp">
               <a class="shot" href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/stm32/fsk-modem"><img src="assets/projects/fsk-modem.webp" alt="FSK character frame and modulated waveform" loading="lazy"></a>
               <div class="body">
