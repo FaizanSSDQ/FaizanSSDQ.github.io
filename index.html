@@ -55,6 +55,22 @@
     "about": ["USB", "USB Type-C", "USB Power Delivery", "USB4", "Embedded systems"]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "From IDE to NVMe",
+    "alternativeHeadline": "Storage Interfaces and the Life of Data Inside a Drive",
+    "author": { "@type": "Person", "name": "Faizan Saleem Siddiqui", "url": "https://faizanssdq.github.io/" },
+    "bookEdition": "First edition",
+    "datePublished": "2026-12",
+    "numberOfPages": 50,
+    "bookFormat": "https://schema.org/EBook",
+    "inLanguage": "en",
+    "url": "https://faizanssdq.github.io/assets/docs/from-ide-to-nvme-faizan-saleem-siddiqui.pdf",
+    "about": ["Storage interfaces", "SATA", "SAS", "NVMe", "NAND flash", "SSD firmware", "Data encryption"]
+  }
+  </script>
 
   <style>
     :root {
@@ -196,6 +212,9 @@
     .cover.large .c-title { font-size: 36px; }
     .cover.large .c-sub { font-size: 13px; }
     .cover.large .c-author { font-size: 13px; }
+    .cover.navy { background: linear-gradient(160deg, #1f3b5c 0%, #172c45 55%, #0f1f33 100%); }
+    .pub + .pub { margin-top: 22px; }
+    .book-strip + .book-strip { margin-top: 16px; }
 
     .book-strip { display: flex; gap: 26px; align-items: center; background: var(--surface); border: 1px solid var(--line);
                   border-radius: 20px; padding: 22px 26px; box-shadow: var(--shadow); }
@@ -436,7 +455,7 @@
               <a class="btn primary" href="#projects">View projects</a>
               <a class="btn" href="https://www.linkedin.com/in/faizan-saleem-siddiqui-4411bb247/">LinkedIn</a>
               <a class="btn" href="https://github.com/FaizanSSDQ">GitHub</a>
-              <a class="btn" href="#publications">The USB Book</a>
+              <a class="btn" href="#publications">Publications</a>
               <a class="btn" href="#contact">Contact</a>
             </div>
             <span class="open">Open to embedded / firmware roles worldwide</span>
@@ -524,6 +543,20 @@
         </div>
 
         <div class="block">
+          <div class="book-strip">
+            <div class="cover navy" aria-hidden="true"><span class="c-kicker">Study notes · New</span><span class="c-title">From IDE to NVMe</span>
+              <span class="c-sub">Storage interfaces and the life of data inside a drive</span><span class="c-author">Faizan Saleem Siddiqui</span></div>
+            <div class="txt">
+              <div class="kicker">Publication · First edition, December 2026</div>
+              <h3>From IDE to NVMe: Storage Interfaces and the Life of Data Inside a Drive</h3>
+              <p>A 50-page technical guide that follows data from the disk platter or flash cell, through the drive's firmware and
+                interface, to the operating system: IDE, SATA, SAS, NAND flash, the SSD controller, NVMe and data encryption.</p>
+              <div class="buttons">
+                <a class="btn primary" href="assets/docs/from-ide-to-nvme-faizan-saleem-siddiqui.pdf" target="_blank" rel="noopener">Read the book (PDF)</a>
+                <a class="btn" href="#publications">About the book</a>
+              </div>
+            </div>
+          </div>
           <div class="book-strip">
             <div class="cover" aria-hidden="true"><span class="c-kicker">Study notes</span><span class="c-title">The USB Book</span>
               <span class="c-sub">From the wire to the protocol</span><span class="c-author">Faizan Saleem Siddiqui</span></div>
@@ -911,6 +944,36 @@
           <h2>Publications &amp; documents</h2>
           <p class="section-intro">Technical writing on embedded interfaces, free to read and download.</p>
           <article class="pub">
+            <div class="cover large navy" aria-hidden="true"><span class="c-kicker">Study notes · First edition</span><span class="c-title">From IDE to NVMe</span>
+              <span class="c-sub">Storage Interfaces and the Life of Data Inside a Drive</span><span class="c-author">Faizan Saleem Siddiqui</span></div>
+            <div>
+              <div class="kicker">Book · PDF · New</div>
+              <h3>From IDE to NVMe</h3>
+              <div class="subtitle">Storage Interfaces and the Life of Data Inside a Drive</div>
+              <div class="facts"><span><b>First edition</b> · December 2026</span><span><b>50</b> pages</span><span><b>17</b> chapters + glossary</span><span>English</span></div>
+              <p>Every file we save ends up as magnetised grains on a spinning platter or as charge trapped in a flash cell, and
+                between the application and the media sits a long chain of firmware, protocols and interfaces. This book follows
+                that path from the wire up: how a hard disk and its read channel store and recover data, the parallel era of
+                ST-506, SCSI and IDE, the serial links SATA and SAS, NAND flash and the SSD controller's flash translation layer,
+                and NVMe, the interface built for flash. It covers data integrity and encryption at rest, the software path
+                from application to media, storage in embedded systems, FPGAs and aerospace, and closes with a comparison of
+                the interfaces and interview questions with model answers.</p>
+              <ol class="chapters">
+                <li>The Storage Problem</li><li>How a Hard Disk Stores Data</li><li>Inside the Drive: The Read Channel and Data Processing</li>
+                <li>Before IDE: ST-506, ESDI and SCSI</li><li>IDE and Parallel ATA</li><li>SATA: The Physical and Link Layers</li>
+                <li>SATA Transport, AHCI and Command Queuing</li><li>SCSI Commands and SAS</li><li>NAND Flash Memory</li>
+                <li>The SSD Controller and the Flash Translation Layer</li><li>NVMe: An Interface Built for Flash</li>
+                <li>NVMe in Practice: Form Factors, Performance and the Wider Family</li><li>Data Integrity and Encryption</li>
+                <li>From Application to Media: The Software Path</li><li>Storage in Embedded Systems, FPGAs and Aerospace</li>
+                <li>Comparing the Interfaces</li><li>Interview Questions with Model Answers</li>
+              </ol>
+              <div class="buttons">
+                <a class="btn primary" href="assets/docs/from-ide-to-nvme-faizan-saleem-siddiqui.pdf" target="_blank" rel="noopener">Read online</a>
+                <a class="btn" href="assets/docs/from-ide-to-nvme-faizan-saleem-siddiqui.pdf" download>Download PDF (284 KB)</a>
+              </div>
+            </div>
+          </article>
+          <article class="pub">
             <div class="cover large" aria-hidden="true"><span class="c-kicker">Study notes · First edition</span><span class="c-title">The USB Book</span>
               <span class="c-sub">Universal Serial Bus, from the Wire to the Protocol</span><span class="c-author">Faizan Saleem Siddiqui</span></div>
             <div>
@@ -954,8 +1017,9 @@
                 <div><b>Signal processing</b><span>Analysis, filtering and transformation of signals in communication and sensing systems.</span></div>
                 <div><b>Wireless data</b><span>Radio links, modulation and channel coding: moving data reliably without wires.</span></div>
               </div>
-              <p>The USB Book grew out of a series of detailed study sessions on digital interfaces, written for engineers,
-                students and interview candidates who want to understand USB as a chain of engineering decisions.</p>
+              <p>The USB Book and From IDE to NVMe grew out of a series of detailed study sessions on digital interfaces, written
+                for engineers, students and interview candidates who want to understand each interface as a chain of engineering
+                decisions.</p>
               <div class="buttons">
                 <a class="btn primary" href="#about">Full profile</a>
                 <a class="btn" href="https://www.linkedin.com/in/faizan-saleem-siddiqui-4411bb247/">LinkedIn</a>
@@ -964,7 +1028,7 @@
             </div>
           </section>
           <h2 style="margin-top:34px">Also in the series</h2>
-          <p class="section-intro">The USB Book is part of a series of technical study notes on digital interfaces.</p>
+          <p class="section-intro">Both books are part of a series of technical study notes on digital interfaces.</p>
           <div class="series">
             <div><b>HDMI</b><span>High-Definition Multimedia Interface · coming soon</span></div>
             <div><b>PCIe</b><span>Peripheral Component Interconnect Express · coming soon</span></div>
