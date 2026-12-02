@@ -231,15 +231,44 @@
     .series b { display: block; }
     .series span { color: var(--faint); font-size: 14px; }
 
-    .certs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
-    .cert { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line);
-            border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); }
-    .cert .badge { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);
-                   display: grid; place-items: center; margin-bottom: 6px; }
-    .cert .type { font-size: 12.5px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: .05em; }
-    .cert b { font-size: 17px; line-height: 1.3; }
-    .cert p { margin: 0; color: var(--muted); font-size: 14.5px; }
-    .cert a { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 14px; }
+    .cert-intro { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px 28px;
+                  box-shadow: var(--shadow); margin: 14px 0 8px; }
+    .cert-intro p { color: var(--muted); max-width: 980px; }
+    .cert-intro b { color: var(--text); font-weight: 600; }
+    .cstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .cstats div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+    .cstats b { display: block; font-size: 30px; line-height: 1.1; color: var(--accent); font-weight: 800; }
+    .cstats span { color: var(--muted); font-size: 14px; }
+    .cert-h { margin: 36px 0 4px; font-size: 22px; letter-spacing: -.01em; }
+    .cgrid { display: grid; gap: 18px; }
+    .cgrid.specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cgrid.courses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ccard { display: grid; grid-template-columns: 42% minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line);
+             border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); transition: box-shadow .2s ease, transform .2s ease; }
+    .ccard:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+    .ccard[hidden] { display: none; }
+    .ccard.spec { grid-template-columns: 46% minmax(0, 1fr); border-top: 4px solid var(--btn); }
+    .cthumb { display: flex; align-items: center; justify-content: center; padding: 12px; background: var(--surface-2);
+              border-right: 1px solid var(--line); }
+    .cthumb img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 1px 3px rgba(40,36,25,.18);
+                  transition: transform .3s ease; }
+    .ccard:hover .cthumb img { transform: scale(1.03); }
+    .cbody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .chead { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .ctype { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--faint);
+             padding-top: 4px; }
+    .clogo { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1px solid var(--line);
+             box-shadow: 0 1px 4px rgba(40,36,25,.12); object-fit: cover; }
+    .ccard.spec .clogo { width: 58px; height: 58px; }
+    .ccard h3 { margin: 0; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+    .ccard.spec h3 { font-size: 23px; line-height: 1.2; letter-spacing: -.01em; }
+    .cmeta { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .cdesc { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
+    .ccount { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft);
+              color: var(--accent-strong); font-size: 12.5px; font-weight: 700; }
+    .cactions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .cactions .btn { padding: 7px 14px; font-size: 13.5px; }
+    .cactions .verify { font-weight: 600; font-size: 13.5px; white-space: nowrap; }
     .awards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
     .awards div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
     .awards b { display: block; }
@@ -335,6 +364,9 @@
       .pills { grid-template-columns: 1fr; }
       .wear-grid { grid-template-columns: 1fr; }
       .pill .pic { flex-basis: 230px; }
+      .cgrid.specs, .cgrid.courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ccard, .ccard.spec { grid-template-columns: 1fr; }
+      .cthumb { border-right: 0; border-bottom: 1px solid var(--line); }
     }
     @media (max-width: 760px) {
       .hero .grid, .about-text, .two-col, .pub { grid-template-columns: 1fr; }
@@ -353,6 +385,15 @@
       .pill .pic { flex: none; width: 100%; height: 140px; border-radius: 20px; }
       .brand .name { display: none; }
       .cta { padding: 20px; }
+      .cgrid.specs, .cgrid.courses { grid-template-columns: 1fr; }
+      .ccard, .ccard.spec { grid-template-columns: 40% minmax(0, 1fr); }
+      .cthumb { border-right: 1px solid var(--line); border-bottom: 0; padding: 8px; }
+      .cstats { grid-template-columns: 1fr 1fr; }
+      .cert-intro { padding: 20px; }
+    }
+    @media (max-width: 520px) {
+      .ccard, .ccard.spec { grid-template-columns: 1fr; }
+      .cthumb { border-right: 0; border-bottom: 1px solid var(--line); }
     }
     @media (max-width: 480px) {
       .hero .highlights, .skills { grid-template-columns: 1fr; }
@@ -936,36 +977,968 @@
       <div class="wrap">
         <div class="block">
           <h2>Certifications</h2>
-          <p class="section-intro">Professional certificates and specializations; each can be verified on Coursera.</p>
-          <div class="certs">
-            <div class="cert">
-              <span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 7.5 5-3 5 3-1.5-7.5"/></svg></span>
-              <span class="type">Professional Certificate · Coursera</span>
-              <b>IBM AI Engineering</b>
-              <p>Machine learning and deep learning with Python, scikit-learn, Keras, PyTorch and TensorFlow.</p>
-              <a href="https://www.coursera.org/account/accomplishments/professional-cert/HFYAM3T4JK6D" target="_blank" rel="noopener">Verify credential ↗</a>
+          <div class="cert-intro">
+            <p>Engineering does not stop at the degree. Alongside my BS and MS in Electronics, my firmware work and my
+              teaching, I keep studying the fields my devices and research touch: <b>machine learning and deep learning</b>
+              for embedded AI, <b>self-driving car perception, state estimation and motion planning</b> for my autonomous-vehicle
+              research, <b>RF and millimetre-wave circuit design</b>, systems engineering and renewable energy, and the
+              <b>leadership and management</b> skills I use when I lead labs and classrooms.</p>
+            <p>Every certificate below comes from the institution that taught it: IBM, Stanford and DeepLearning.AI, the
+              University of Toronto, the University of Illinois, Yale, Georgia Tech, Eindhoven University of Technology and
+              more. Each can be opened as the original PDF and checked on the issuer's own verification page.</p>
+            <div class="cstats">
+              <div><b>76</b><span>verified certificates</span></div>
+              <div><b>7</b><span>specializations &amp; professional certificates</span></div>
+              <div><b>69</b><span>courses</span></div>
+              <div><b>22</b><span>universities &amp; companies</span></div>
             </div>
-            <div class="cert">
-              <span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 7.5 5-3 5 3-1.5-7.5"/></svg></span>
-              <span class="type">Specialization · Coursera</span>
-              <b>Self-Driving Cars</b>
-              <p>Vehicle dynamics and control, state estimation and localization, visual perception and motion planning.</p>
-              <a href="https://www.coursera.org/account/accomplishments/specialization/YNG3JNY6SMCN" target="_blank" rel="noopener">Verify credential ↗</a>
-            </div>
-            <div class="cert">
-              <span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 7.5 5-3 5 3-1.5-7.5"/></svg></span>
-              <span class="type">Specialization · Coursera</span>
-              <b>Autonomous Vehicle Engineering</b>
-              <p>Sensors, perception and control for autonomous vehicles.</p>
-              <a href="https://www.coursera.org/account/accomplishments/specialization/XX3YQP78S7XP" target="_blank" rel="noopener">Verify credential ↗</a>
-            </div>
-            <div class="cert">
-              <span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 7.5 5-3 5 3-1.5-7.5"/></svg></span>
-              <span class="type">Specialization · Coursera</span>
-              <b>Machine Learning</b>
-              <p>Supervised and unsupervised learning, neural networks and recommender systems.</p>
-              <a href="https://www.coursera.org/account/accomplishments/specialization/UMVT5XDRKKFX" target="_blank" rel="noopener">Verify credential ↗</a>
-            </div>
+          </div>
+
+          <h3 class="cert-h">Specializations &amp; Professional Certificates</h3>
+          <p class="section-intro">Multi-course programs, each finished with a capstone or final assessment.</p>
+          <div class="cgrid specs">
+            <article class="ccard spec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/IBM-AI-Engineering-Professional-Certificate.pdf" target="_blank" rel="noopener" aria-label="View the IBM AI Engineering certificate"><img src="assets/certificates/IBM-AI-Engineering-Professional-Certificate.webp" alt="IBM AI Engineering certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Professional Certificate · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>IBM AI Engineering</h3>
+                <p class="cmeta">IBM · Jan 2024</p>
+                <p class="cdesc">Machine learning and deep learning with Python, scikit-learn, Keras, PyTorch and TensorFlow, ending in a deep-learning capstone.</p>
+                <span class="ccount">6 courses</span>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/IBM-AI-Engineering-Professional-Certificate.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/professional-cert/HFYAM3T4JK6D" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard spec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/Self-Driving-Cars-Specialization-UofToronto.pdf" target="_blank" rel="noopener" aria-label="View the Self-Driving Cars certificate"><img src="assets/certificates/Self-Driving-Cars-Specialization-UofToronto.webp" alt="Self-Driving Cars certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Specialization · Coursera</span><img class="clogo" src="assets/certificates/logos/uoft.webp" alt="University of Toronto" title="University of Toronto" width="64" height="64" loading="lazy"></div>
+                <h3>Self-Driving Cars</h3>
+                <p class="cmeta">University of Toronto · Feb 2024</p>
+                <p class="cdesc">Vehicle dynamics and control, state estimation and localization, visual perception and motion planning on the CARLA simulator.</p>
+                <span class="ccount">4 courses</span>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/Self-Driving-Cars-Specialization-UofToronto.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/specialization/YNG3JNY6SMCN" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard spec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/Autonomous-Vehicle-Engineering-Specialization-UniNapoli.pdf" target="_blank" rel="noopener" aria-label="View the Autonomous Vehicle Engineering certificate"><img src="assets/certificates/Autonomous-Vehicle-Engineering-Specialization-UniNapoli.webp" alt="Autonomous Vehicle Engineering certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Specialization · Coursera</span><img class="clogo" src="assets/certificates/logos/napoli.webp" alt="University of Naples Federico II" title="University of Naples Federico II" width="64" height="64" loading="lazy"></div>
+                <h3>Autonomous Vehicle Engineering</h3>
+                <p class="cmeta">University of Naples Federico II · Feb 2024</p>
+                <p class="cdesc">Big-data management, multi-physics modelling of mechanical systems in MATLAB/Simulink, and autonomous aerospace systems.</p>
+                <span class="ccount">3 courses</span>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/Autonomous-Vehicle-Engineering-Specialization-UniNapoli.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/specialization/XX3YQP78S7XP" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard spec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/Machine-Learning-Specialization-Stanford-DeepLearningAI.pdf" target="_blank" rel="noopener" aria-label="View the Machine Learning certificate"><img src="assets/certificates/Machine-Learning-Specialization-Stanford-DeepLearningAI.webp" alt="Machine Learning certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Specialization · Coursera</span><img class="clogo" src="assets/certificates/logos/dlai.webp" alt="DeepLearning.AI &amp; Stanford" title="DeepLearning.AI &amp; Stanford" width="64" height="64" loading="lazy"></div>
+                <h3>Machine Learning</h3>
+                <p class="cmeta">DeepLearning.AI &amp; Stanford · Jan 2024</p>
+                <p class="cdesc">Regression and classification, neural networks, decision trees, clustering, recommender systems and reinforcement learning.</p>
+                <span class="ccount">3 courses</span>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/Machine-Learning-Specialization-Stanford-DeepLearningAI.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/specialization/UMVT5XDRKKFX" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard spec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/IBM-Data-Science-Professional-Certificate.pdf" target="_blank" rel="noopener" aria-label="View the IBM Data Science certificate"><img src="assets/certificates/IBM-Data-Science-Professional-Certificate.webp" alt="IBM Data Science certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Professional Certificate · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>IBM Data Science</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <p class="cdesc">Python and SQL, data analysis and visualisation, machine-learning models and an applied capstone on SpaceX launch data.</p>
+                <span class="ccount">10 courses</span>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/IBM-Data-Science-Professional-Certificate.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/professional-cert/JDP5PZR6NRT2" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard spec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/IBM-Cybersecurity-Analyst-Professional-Certificate.pdf" target="_blank" rel="noopener" aria-label="View the IBM Cybersecurity Analyst certificate"><img src="assets/certificates/IBM-Cybersecurity-Analyst-Professional-Certificate.webp" alt="IBM Cybersecurity Analyst certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Professional Certificate · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>IBM Cybersecurity Analyst</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <p class="cdesc">Network and operating-system security, compliance frameworks, threat intelligence, penetration testing and incident response.</p>
+                <span class="ccount">8 courses</span>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/IBM-Cybersecurity-Analyst-Professional-Certificate.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/professional-cert/3JHG7AVTXNLY" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard spec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/Strategic-Leadership-and-Management-Specialization-UIUC.pdf" target="_blank" rel="noopener" aria-label="View the Strategic Leadership and Management certificate"><img src="assets/certificates/Strategic-Leadership-and-Management-Specialization-UIUC.webp" alt="Strategic Leadership and Management certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Specialization · Coursera</span><img class="clogo" src="assets/certificates/logos/uiuc.webp" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" width="64" height="64" loading="lazy"></div>
+                <h3>Strategic Leadership and Management</h3>
+                <p class="cmeta">University of Illinois Urbana-Champaign · Mar 2024</p>
+                <p class="cdesc">Leading teams, designing and managing organisations, and business and corporate strategy.</p>
+                <span class="ccount">7 courses</span>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/Specializations/PDF/Strategic-Leadership-and-Management-Specialization-UIUC.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/specialization/VBWFXWKWWLDR" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="cert-h">Courses</h3>
+          <p class="section-intro">Individual courses, grouped by field. Courses that belong to a program above are included here too.</p>
+          <div class="filters cert-filters" role="group" aria-label="Filter courses">
+            <button type="button" data-filter="all" aria-pressed="true">All (69)</button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI &amp; machine learning (12)</button>
+            <button type="button" data-filter="av" aria-pressed="false">Autonomous vehicles (7)</button>
+            <button type="button" data-filter="eng" aria-pressed="false">Engineering &amp; energy (5)</button>
+            <button type="button" data-filter="data" aria-pressed="false">Data science (10)</button>
+            <button type="button" data-filter="sec" aria-pressed="false">Cybersecurity &amp; IT (11)</button>
+            <button type="button" data-filter="sw" aria-pressed="false">Software &amp; XR (5)</button>
+            <button type="button" data-filter="biz" aria-pressed="false">Business &amp; leadership (13)</button>
+            <button type="button" data-filter="mkt" aria-pressed="false">Marketing &amp; media (6)</button>
+          </div>
+          <div class="cgrid courses">
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Deep-Learning-Models-with-TensorFlow.pdf" target="_blank" rel="noopener" aria-label="View the Building Deep Learning Models with TensorFlow certificate"><img src="assets/certificates/IBM-Deep-Learning-Models-with-TensorFlow.webp" alt="Building Deep Learning Models with TensorFlow certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Building Deep Learning Models with TensorFlow</h3>
+                <p class="cmeta">IBM · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Deep-Learning-Models-with-TensorFlow.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/6AFRRTF5SDBQ" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-AI-Capstone-with-Deep-Learning.pdf" target="_blank" rel="noopener" aria-label="View the AI Capstone Project with Deep Learning certificate"><img src="assets/certificates/IBM-AI-Capstone-with-Deep-Learning.webp" alt="AI Capstone Project with Deep Learning certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>AI Capstone Project with Deep Learning</h3>
+                <p class="cmeta">IBM · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-AI-Capstone-with-Deep-Learning.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/SERJ72CTMYXT" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Deep-Neural-Networks-with-PyTorch.pdf" target="_blank" rel="noopener" aria-label="View the Deep Neural Networks with PyTorch certificate"><img src="assets/certificates/IBM-Deep-Neural-Networks-with-PyTorch.webp" alt="Deep Neural Networks with PyTorch certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Deep Neural Networks with PyTorch</h3>
+                <p class="cmeta">IBM · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Deep-Neural-Networks-with-PyTorch.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/6324J8SD9R3M" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Stanford-Unsupervised-Learning-Recommenders-RL.pdf" target="_blank" rel="noopener" aria-label="View the Unsupervised Learning, Recommenders, Reinforcement Learning certificate"><img src="assets/certificates/Stanford-Unsupervised-Learning-Recommenders-RL.webp" alt="Unsupervised Learning, Recommenders, Reinforcement Learning certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/dlai.webp" alt="DeepLearning.AI &amp; Stanford" title="DeepLearning.AI &amp; Stanford" width="64" height="64" loading="lazy"></div>
+                <h3>Unsupervised Learning, Recommenders, Reinforcement Learning</h3>
+                <p class="cmeta">DeepLearning.AI &amp; Stanford · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Stanford-Unsupervised-Learning-Recommenders-RL.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/KQM7PJPPBQ3B" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Cloud-Intro-to-Generative-AI.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Generative AI certificate"><img src="assets/certificates/Google-Cloud-Intro-to-Generative-AI.webp" alt="Introduction to Generative AI certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/google.webp" alt="Google Cloud" title="Google Cloud" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Generative AI</h3>
+                <p class="cmeta">Google Cloud · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Cloud-Intro-to-Generative-AI.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/YSCDWW2F6WPP" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/DeepLearningAI-Generative-AI-for-Everyone.pdf" target="_blank" rel="noopener" aria-label="View the Generative AI for Everyone certificate"><img src="assets/certificates/DeepLearningAI-Generative-AI-for-Everyone.webp" alt="Generative AI for Everyone certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/dlai.webp" alt="DeepLearning.AI" title="DeepLearning.AI" width="64" height="64" loading="lazy"></div>
+                <h3>Generative AI for Everyone</h3>
+                <p class="cmeta">DeepLearning.AI · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/DeepLearningAI-Generative-AI-for-Everyone.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/VNAZG9RVYU9T" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Stanford-Advanced-Learning-Algorithms.pdf" target="_blank" rel="noopener" aria-label="View the Advanced Learning Algorithms certificate"><img src="assets/certificates/Stanford-Advanced-Learning-Algorithms.webp" alt="Advanced Learning Algorithms certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/dlai.webp" alt="DeepLearning.AI &amp; Stanford" title="DeepLearning.AI &amp; Stanford" width="64" height="64" loading="lazy"></div>
+                <h3>Advanced Learning Algorithms</h3>
+                <p class="cmeta">DeepLearning.AI &amp; Stanford · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Stanford-Advanced-Learning-Algorithms.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/YYD8UECVXQ5J" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Stanford-Supervised-ML-Regression-and-Classification.pdf" target="_blank" rel="noopener" aria-label="View the Supervised Machine Learning: Regression and Classification certificate"><img src="assets/certificates/Stanford-Supervised-ML-Regression-and-Classification.webp" alt="Supervised Machine Learning: Regression and Classification certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/dlai.webp" alt="DeepLearning.AI &amp; Stanford" title="DeepLearning.AI &amp; Stanford" width="64" height="64" loading="lazy"></div>
+                <h3>Supervised Machine Learning: Regression and Classification</h3>
+                <p class="cmeta">DeepLearning.AI &amp; Stanford · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Stanford-Supervised-ML-Regression-and-Classification.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/PG3YHAD2P25K" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Computer-Vision-and-Image-Processing.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Computer Vision and Image Processing certificate"><img src="assets/certificates/IBM-Computer-Vision-and-Image-Processing.webp" alt="Introduction to Computer Vision and Image Processing certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Computer Vision and Image Processing</h3>
+                <p class="cmeta">IBM · Oct 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Computer-Vision-and-Image-Processing.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/5C4ACUDHTQBF" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Deep-Learning-and-Neural-Networks-with-Keras.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Deep Learning &amp; Neural Networks with Keras certificate"><img src="assets/certificates/IBM-Deep-Learning-and-Neural-Networks-with-Keras.webp" alt="Introduction to Deep Learning &amp; Neural Networks with Keras certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Deep Learning &amp; Neural Networks with Keras</h3>
+                <p class="cmeta">IBM · Sep 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Deep-Learning-and-Neural-Networks-with-Keras.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/EHGRMUU2YDYZ" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Machine-Learning-with-Python.pdf" target="_blank" rel="noopener" aria-label="View the Machine Learning with Python certificate"><img src="assets/certificates/IBM-Machine-Learning-with-Python.webp" alt="Machine Learning with Python certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Machine Learning with Python</h3>
+                <p class="cmeta">IBM · Sep 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Machine-Learning-with-Python.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/RBJ57UMFB3E7" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="ai">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/DeepLearningAI-AI-For-Everyone.pdf" target="_blank" rel="noopener" aria-label="View the AI For Everyone certificate"><img src="assets/certificates/DeepLearningAI-AI-For-Everyone.webp" alt="AI For Everyone certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/dlai.webp" alt="DeepLearning.AI" title="DeepLearning.AI" width="64" height="64" loading="lazy"></div>
+                <h3>AI For Everyone</h3>
+                <p class="cmeta">DeepLearning.AI · Aug 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/DeepLearningAI-AI-For-Everyone.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/XERRH2P8FG9K" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="av">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UniNapoli-Big-Data-and-Business-Intelligence.pdf" target="_blank" rel="noopener" aria-label="View the A quick tour on Big Data and Business Intelligence certificate"><img src="assets/certificates/UniNapoli-Big-Data-and-Business-Intelligence.webp" alt="A quick tour on Big Data and Business Intelligence certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/napoli.webp" alt="University of Naples Federico II" title="University of Naples Federico II" width="64" height="64" loading="lazy"></div>
+                <h3>A quick tour on Big Data and Business Intelligence</h3>
+                <p class="cmeta">University of Naples Federico II · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UniNapoli-Big-Data-and-Business-Intelligence.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/UFUUB954UYEB" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="av">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UniNapoli-Modelling-Simulation-Mechanical-Systems.pdf" target="_blank" rel="noopener" aria-label="View the Modelling and simulation of mechanical systems certificate"><img src="assets/certificates/UniNapoli-Modelling-Simulation-Mechanical-Systems.webp" alt="Modelling and simulation of mechanical systems certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/napoli.webp" alt="University of Naples Federico II" title="University of Naples Federico II" width="64" height="64" loading="lazy"></div>
+                <h3>Modelling and simulation of mechanical systems</h3>
+                <p class="cmeta">University of Naples Federico II · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UniNapoli-Modelling-Simulation-Mechanical-Systems.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/EJBH6DG8KTB3" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="av">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UniNapoli-Autonomous-Aerospace-Systems.pdf" target="_blank" rel="noopener" aria-label="View the Autonomous Aerospace Systems certificate"><img src="assets/certificates/UniNapoli-Autonomous-Aerospace-Systems.webp" alt="Autonomous Aerospace Systems certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/napoli.webp" alt="University of Naples Federico II" title="University of Naples Federico II" width="64" height="64" loading="lazy"></div>
+                <h3>Autonomous Aerospace Systems</h3>
+                <p class="cmeta">University of Naples Federico II · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UniNapoli-Autonomous-Aerospace-Systems.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/AF52WFRSGXD4" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="av">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UofT-Motion-Planning-for-Self-Driving-Cars.pdf" target="_blank" rel="noopener" aria-label="View the Motion Planning for Self-Driving Cars certificate"><img src="assets/certificates/UofT-Motion-Planning-for-Self-Driving-Cars.webp" alt="Motion Planning for Self-Driving Cars certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uoft.webp" alt="University of Toronto" title="University of Toronto" width="64" height="64" loading="lazy"></div>
+                <h3>Motion Planning for Self-Driving Cars</h3>
+                <p class="cmeta">University of Toronto · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UofT-Motion-Planning-for-Self-Driving-Cars.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/UFAG4H92S7VW" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="av">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UofT-Visual-Perception-for-Self-Driving-Cars.pdf" target="_blank" rel="noopener" aria-label="View the Visual Perception for Self-Driving Cars certificate"><img src="assets/certificates/UofT-Visual-Perception-for-Self-Driving-Cars.webp" alt="Visual Perception for Self-Driving Cars certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uoft.webp" alt="University of Toronto" title="University of Toronto" width="64" height="64" loading="lazy"></div>
+                <h3>Visual Perception for Self-Driving Cars</h3>
+                <p class="cmeta">University of Toronto · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UofT-Visual-Perception-for-Self-Driving-Cars.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/7ZVDL5CUHNZF" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="av">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UofT-State-Estimation-and-Localization.pdf" target="_blank" rel="noopener" aria-label="View the State Estimation and Localization for Self-Driving Cars certificate"><img src="assets/certificates/UofT-State-Estimation-and-Localization.webp" alt="State Estimation and Localization for Self-Driving Cars certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uoft.webp" alt="University of Toronto" title="University of Toronto" width="64" height="64" loading="lazy"></div>
+                <h3>State Estimation and Localization for Self-Driving Cars</h3>
+                <p class="cmeta">University of Toronto · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UofT-State-Estimation-and-Localization.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/SKZFEK99Q8BT" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="av">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UofT-Intro-to-Self-Driving-Cars.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Self-Driving Cars certificate"><img src="assets/certificates/UofT-Intro-to-Self-Driving-Cars.webp" alt="Introduction to Self-Driving Cars certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uoft.webp" alt="University of Toronto" title="University of Toronto" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Self-Driving Cars</h3>
+                <p class="cmeta">University of Toronto · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UofT-Intro-to-Self-Driving-Cars.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/NQ55TGJ7EFGB" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="eng">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/TUe-RF-and-mmWave-Circuit-Design.pdf" target="_blank" rel="noopener" aria-label="View the RF and millimeter-Wave Circuit Design certificate"><img src="assets/certificates/TUe-RF-and-mmWave-Circuit-Design.webp" alt="RF and millimeter-Wave Circuit Design certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/tue.webp" alt="Eindhoven University of Technology" title="Eindhoven University of Technology" width="64" height="64" loading="lazy"></div>
+                <h3>RF and millimeter-Wave Circuit Design</h3>
+                <p class="cmeta">Eindhoven University of Technology · Mar 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/TUe-RF-and-mmWave-Circuit-Design.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/TWKLWGTZM7PS" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="eng">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UPenn-Exploring-Renewable-Energy.pdf" target="_blank" rel="noopener" aria-label="View the Exploring Renewable Energy Schemes certificate"><img src="assets/certificates/UPenn-Exploring-Renewable-Energy.webp" alt="Exploring Renewable Energy Schemes certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/upenn.webp" alt="University of Pennsylvania" title="University of Pennsylvania" width="64" height="64" loading="lazy"></div>
+                <h3>Exploring Renewable Energy Schemes</h3>
+                <p class="cmeta">University of Pennsylvania · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UPenn-Exploring-Renewable-Energy.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/BM553JB7HNLW" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="eng">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Polytechnique-Hydro-Wind-Solar-Power.pdf" target="_blank" rel="noopener" aria-label="View the Hydro, Wind &amp; Solar power: Resources, Variability &amp; Forecast certificate"><img src="assets/certificates/Polytechnique-Hydro-Wind-Solar-Power.webp" alt="Hydro, Wind &amp; Solar power: Resources, Variability &amp; Forecast certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/polytechnique.webp" alt="École Polytechnique" title="École Polytechnique" width="64" height="64" loading="lazy"></div>
+                <h3>Hydro, Wind &amp; Solar power: Resources, Variability &amp; Forecast</h3>
+                <p class="cmeta">École Polytechnique · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Polytechnique-Hydro-Wind-Solar-Power.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/GSJZBJDXXUL4" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="eng">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Autodesk-Mechanical-Design-with-Fusion-360.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Mechanical Engineering Design and Manufacturing with Fusion 360 certificate"><img src="assets/certificates/Autodesk-Mechanical-Design-with-Fusion-360.webp" alt="Introduction to Mechanical Engineering Design and Manufacturing with Fusion 360 certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/autodesk.webp" alt="Autodesk" title="Autodesk" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Mechanical Engineering Design and Manufacturing with Fusion 360</h3>
+                <p class="cmeta">Autodesk · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Autodesk-Mechanical-Design-with-Fusion-360.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/EJZNY6MTKWG4" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="eng">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UNSW-Intro-to-Systems-Engineering.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Systems Engineering certificate"><img src="assets/certificates/UNSW-Intro-to-Systems-Engineering.webp" alt="Introduction to Systems Engineering certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/unsw.webp" alt="UNSW Sydney" title="UNSW Sydney" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Systems Engineering</h3>
+                <p class="cmeta">UNSW Sydney · Jan 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UNSW-Intro-to-Systems-Engineering.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/58VGZ9P56P49" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Applied-Data-Science-Capstone.pdf" target="_blank" rel="noopener" aria-label="View the Applied Data Science Capstone certificate"><img src="assets/certificates/IBM-Applied-Data-Science-Capstone.webp" alt="Applied Data Science Capstone certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Applied Data Science Capstone</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Applied-Data-Science-Capstone.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/BW3GJGMVLWHR" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Data-Analysis-with-Python.pdf" target="_blank" rel="noopener" aria-label="View the Data Analysis with Python certificate"><img src="assets/certificates/IBM-Data-Analysis-with-Python.webp" alt="Data Analysis with Python certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Data Analysis with Python</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Data-Analysis-with-Python.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/ALLSJGZ5GGCP" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Databases-and-SQL-with-Python.pdf" target="_blank" rel="noopener" aria-label="View the Databases and SQL for Data Science with Python certificate"><img src="assets/certificates/IBM-Databases-and-SQL-with-Python.webp" alt="Databases and SQL for Data Science with Python certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Databases and SQL for Data Science with Python</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Databases-and-SQL-with-Python.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/92CUNCSHAGC8" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Data-Visualization-with-Python.pdf" target="_blank" rel="noopener" aria-label="View the Data Visualization with Python certificate"><img src="assets/certificates/IBM-Data-Visualization-with-Python.webp" alt="Data Visualization with Python certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Data Visualization with Python</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Data-Visualization-with-Python.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/4GKMLMJWB2RN" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Python-Project-for-Data-Science.pdf" target="_blank" rel="noopener" aria-label="View the Python Project for Data Science certificate"><img src="assets/certificates/IBM-Python-Project-for-Data-Science.webp" alt="Python Project for Data Science certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Python Project for Data Science</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Python-Project-for-Data-Science.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/YPUK8JD4QNC3" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Data-Science-Methodology.pdf" target="_blank" rel="noopener" aria-label="View the Data Science Methodology certificate"><img src="assets/certificates/IBM-Data-Science-Methodology.webp" alt="Data Science Methodology certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Data Science Methodology</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Data-Science-Methodology.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/76GHUV4RM6QC" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Python-for-Data-Science-AI-Development.pdf" target="_blank" rel="noopener" aria-label="View the Python for Data Science, AI &amp; Development certificate"><img src="assets/certificates/IBM-Python-for-Data-Science-AI-Development.webp" alt="Python for Data Science, AI &amp; Development certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Python for Data Science, AI &amp; Development</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Python-for-Data-Science-AI-Development.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/F4AAEYHMF7UG" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-What-is-Data-Science.pdf" target="_blank" rel="noopener" aria-label="View the What is Data Science? certificate"><img src="assets/certificates/IBM-What-is-Data-Science.webp" alt="What is Data Science? certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>What is Data Science?</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-What-is-Data-Science.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/DGR3GZHLBZQL" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Tools-for-Data-Science.pdf" target="_blank" rel="noopener" aria-label="View the Tools for Data Science certificate"><img src="assets/certificates/IBM-Tools-for-Data-Science.webp" alt="Tools for Data Science certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Tools for Data Science</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Tools-for-Data-Science.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/YATL3MU6ZTG5" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="data">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Macquarie-Business-Intelligence-and-Data-Analytics.pdf" target="_blank" rel="noopener" aria-label="View the Business intelligence and data analytics: Generate insights certificate"><img src="assets/certificates/Macquarie-Business-Intelligence-and-Data-Analytics.webp" alt="Business intelligence and data analytics: Generate insights certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/macquarie.webp" alt="Macquarie University" title="Macquarie University" width="64" height="64" loading="lazy"></div>
+                <h3>Business intelligence and data analytics: Generate insights</h3>
+                <p class="cmeta">Macquarie University · Aug 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Macquarie-Business-Intelligence-and-Data-Analytics.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/ZVMP52X4MWCG" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Capstone-Breach-Response.pdf" target="_blank" rel="noopener" aria-label="View the Cybersecurity Capstone: Breach Response Case Studies certificate"><img src="assets/certificates/IBM-Cybersecurity-Capstone-Breach-Response.webp" alt="Cybersecurity Capstone: Breach Response Case Studies certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Cybersecurity Capstone: Breach Response Case Studies</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Capstone-Breach-Response.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/32YYDDC5MT67" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Analyst-Assessment.pdf" target="_blank" rel="noopener" aria-label="View the IBM Cybersecurity Analyst Assessment certificate"><img src="assets/certificates/IBM-Cybersecurity-Analyst-Assessment.webp" alt="IBM Cybersecurity Analyst Assessment certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>IBM Cybersecurity Analyst Assessment</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Analyst-Assessment.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/C8H28NP6R6K7" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Penetration-Testing-Incident-Response-Forensics.pdf" target="_blank" rel="noopener" aria-label="View the Penetration Testing, Incident Response and Forensics certificate"><img src="assets/certificates/IBM-Penetration-Testing-Incident-Response-Forensics.webp" alt="Penetration Testing, Incident Response and Forensics certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Penetration Testing, Incident Response and Forensics</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Penetration-Testing-Incident-Response-Forensics.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/KYRZFYHZGQLV" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Network-Security-and-Database-Vulnerabilities.pdf" target="_blank" rel="noopener" aria-label="View the Network Security &amp; Database Vulnerabilities certificate"><img src="assets/certificates/IBM-Network-Security-and-Database-Vulnerabilities.webp" alt="Network Security &amp; Database Vulnerabilities certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Network Security &amp; Database Vulnerabilities</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Network-Security-and-Database-Vulnerabilities.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/2U3Y42XMQHCT" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Roles-Processes-OS-Security.pdf" target="_blank" rel="noopener" aria-label="View the Cybersecurity Roles, Processes &amp; Operating System Security certificate"><img src="assets/certificates/IBM-Cybersecurity-Roles-Processes-OS-Security.webp" alt="Cybersecurity Roles, Processes &amp; Operating System Security certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Cybersecurity Roles, Processes &amp; Operating System Security</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Roles-Processes-OS-Security.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/EVBJU2JH2VR7" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Compliance-and-System-Admin.pdf" target="_blank" rel="noopener" aria-label="View the Cybersecurity Compliance Framework &amp; System Administration certificate"><img src="assets/certificates/IBM-Cybersecurity-Compliance-and-System-Admin.webp" alt="Cybersecurity Compliance Framework &amp; System Administration certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Cybersecurity Compliance Framework &amp; System Administration</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Compliance-and-System-Admin.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/EGSPECFASRD2" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cyber-Threat-Intelligence.pdf" target="_blank" rel="noopener" aria-label="View the Cyber Threat Intelligence certificate"><img src="assets/certificates/IBM-Cyber-Threat-Intelligence.webp" alt="Cyber Threat Intelligence certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Cyber Threat Intelligence</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cyber-Threat-Intelligence.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/LNZEPE25T9S4" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Tools-and-Cyber-Attacks.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Cybersecurity Tools &amp; Cyber Attacks certificate"><img src="assets/certificates/IBM-Cybersecurity-Tools-and-Cyber-Attacks.webp" alt="Introduction to Cybersecurity Tools &amp; Cyber Attacks certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/ibm.webp" alt="IBM" title="IBM" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Cybersecurity Tools &amp; Cyber Attacks</h3>
+                <p class="cmeta">IBM · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/IBM-Cybersecurity-Tools-and-Cyber-Attacks.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/ZEXNRNYTFHC8" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Bits-and-Bytes-of-Computer-Networking.pdf" target="_blank" rel="noopener" aria-label="View the The Bits and Bytes of Computer Networking certificate"><img src="assets/certificates/Google-Bits-and-Bytes-of-Computer-Networking.webp" alt="The Bits and Bytes of Computer Networking certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/google.webp" alt="Google" title="Google" width="64" height="64" loading="lazy"></div>
+                <h3>The Bits and Bytes of Computer Networking</h3>
+                <p class="cmeta">Google · Sep 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Bits-and-Bytes-of-Computer-Networking.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/5X79RT99GPV7" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/AWS-Fundamentals-Security-Risk.pdf" target="_blank" rel="noopener" aria-label="View the AWS Fundamentals: Addressing Security Risk certificate"><img src="assets/certificates/AWS-Fundamentals-Security-Risk.webp" alt="AWS Fundamentals: Addressing Security Risk certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/aws.webp" alt="Amazon Web Services" title="Amazon Web Services" width="64" height="64" loading="lazy"></div>
+                <h3>AWS Fundamentals: Addressing Security Risk</h3>
+                <p class="cmeta">Amazon Web Services · Aug 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/AWS-Fundamentals-Security-Risk.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/9GXN6WL8ZBH9" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sec">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Technical-Support-Fundamentals.pdf" target="_blank" rel="noopener" aria-label="View the Technical Support Fundamentals certificate"><img src="assets/certificates/Google-Technical-Support-Fundamentals.webp" alt="Technical Support Fundamentals certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/google.webp" alt="Google" title="Google" width="64" height="64" loading="lazy"></div>
+                <h3>Technical Support Fundamentals</h3>
+                <p class="cmeta">Google · Aug 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Technical-Support-Fundamentals.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/PNKE29KFEQGQ" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sw">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Augmented-Reality-and-ARCore.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Augmented Reality and ARCore certificate"><img src="assets/certificates/Google-Augmented-Reality-and-ARCore.webp" alt="Introduction to Augmented Reality and ARCore certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/google.webp" alt="Google AR &amp; VR" title="Google AR &amp; VR" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Augmented Reality and ARCore</h3>
+                <p class="cmeta">Google AR &amp; VR · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Augmented-Reality-and-ARCore.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/6JSY7T3568UP" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sw">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Meta-What-is-the-Metaverse.pdf" target="_blank" rel="noopener" aria-label="View the What is the Metaverse? certificate"><img src="assets/certificates/Meta-What-is-the-Metaverse.webp" alt="What is the Metaverse? certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/meta.webp" alt="Meta" title="Meta" width="64" height="64" loading="lazy"></div>
+                <h3>What is the Metaverse?</h3>
+                <p class="cmeta">Meta · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Meta-What-is-the-Metaverse.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/PHEFB4SYQMBP" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sw">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Meta-Intro-to-Android-App-Development.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Android Mobile Application Development certificate"><img src="assets/certificates/Meta-Intro-to-Android-App-Development.webp" alt="Introduction to Android Mobile Application Development certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/meta.webp" alt="Meta" title="Meta" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Android Mobile Application Development</h3>
+                <p class="cmeta">Meta · Oct 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Meta-Intro-to-Android-App-Development.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/VPJMSB4TQBQQ" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sw">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Crash-Course-on-Python.pdf" target="_blank" rel="noopener" aria-label="View the Crash Course on Python certificate"><img src="assets/certificates/Google-Crash-Course-on-Python.webp" alt="Crash Course on Python certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/google.webp" alt="Google" title="Google" width="64" height="64" loading="lazy"></div>
+                <h3>Crash Course on Python</h3>
+                <p class="cmeta">Google · Aug 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Crash-Course-on-Python.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/W9FXR5EWV9PC" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="sw">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Intro-to-Git-and-GitHub.pdf" target="_blank" rel="noopener" aria-label="View the Introduction to Git and GitHub certificate"><img src="assets/certificates/Google-Intro-to-Git-and-GitHub.webp" alt="Introduction to Git and GitHub certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/google.webp" alt="Google" title="Google" width="64" height="64" loading="lazy"></div>
+                <h3>Introduction to Git and GitHub</h3>
+                <p class="cmeta">Google · Jul 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Intro-to-Git-and-GitHub.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/FXAYBUDKM7SJ" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Corporate-Strategy.pdf" target="_blank" rel="noopener" aria-label="View the Corporate Strategy certificate"><img src="assets/certificates/UIUC-Corporate-Strategy.webp" alt="Corporate Strategy certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uiuc.webp" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" width="64" height="64" loading="lazy"></div>
+                <h3>Corporate Strategy</h3>
+                <p class="cmeta">University of Illinois Urbana-Champaign · Mar 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Corporate-Strategy.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/YEVCTCZRCJEN" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Strategic-Leadership-Capstone.pdf" target="_blank" rel="noopener" aria-label="View the Strategic Leadership and Management Capstone certificate"><img src="assets/certificates/UIUC-Strategic-Leadership-Capstone.webp" alt="Strategic Leadership and Management Capstone certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uiuc.webp" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" width="64" height="64" loading="lazy"></div>
+                <h3>Strategic Leadership and Management Capstone</h3>
+                <p class="cmeta">University of Illinois Urbana-Champaign · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Strategic-Leadership-Capstone.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/QZM3CP3XR9JA" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UMich-Leading-Diverse-Teams.pdf" target="_blank" rel="noopener" aria-label="View the Leading Diverse Teams &amp; Organizations certificate"><img src="assets/certificates/UMich-Leading-Diverse-Teams.webp" alt="Leading Diverse Teams &amp; Organizations certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/umich.webp" alt="University of Michigan" title="University of Michigan" width="64" height="64" loading="lazy"></div>
+                <h3>Leading Diverse Teams &amp; Organizations</h3>
+                <p class="cmeta">University of Michigan · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UMich-Leading-Diverse-Teams.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/88XWC6D33PJH" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Business-Strategy.pdf" target="_blank" rel="noopener" aria-label="View the Business Strategy certificate"><img src="assets/certificates/UIUC-Business-Strategy.webp" alt="Business Strategy certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uiuc.webp" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" width="64" height="64" loading="lazy"></div>
+                <h3>Business Strategy</h3>
+                <p class="cmeta">University of Illinois Urbana-Champaign · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Business-Strategy.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/5Y3TUN6N35EY" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Managing-the-Organization.pdf" target="_blank" rel="noopener" aria-label="View the Managing the Organization certificate"><img src="assets/certificates/UIUC-Managing-the-Organization.webp" alt="Managing the Organization certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uiuc.webp" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" width="64" height="64" loading="lazy"></div>
+                <h3>Managing the Organization</h3>
+                <p class="cmeta">University of Illinois Urbana-Champaign · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Managing-the-Organization.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/LLSV5WQT4V3W" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Designing-the-Organization.pdf" target="_blank" rel="noopener" aria-label="View the Designing the Organization certificate"><img src="assets/certificates/UIUC-Designing-the-Organization.webp" alt="Designing the Organization certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uiuc.webp" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" width="64" height="64" loading="lazy"></div>
+                <h3>Designing the Organization</h3>
+                <p class="cmeta">University of Illinois Urbana-Champaign · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Designing-the-Organization.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/HGRJUL7A8BAK" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Leading-Teams-Effective-Team-Cultures.pdf" target="_blank" rel="noopener" aria-label="View the Leading Teams: Building Effective Team Cultures certificate"><img src="assets/certificates/UIUC-Leading-Teams-Effective-Team-Cultures.webp" alt="Leading Teams: Building Effective Team Cultures certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uiuc.webp" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" width="64" height="64" loading="lazy"></div>
+                <h3>Leading Teams: Building Effective Team Cultures</h3>
+                <p class="cmeta">University of Illinois Urbana-Champaign · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Leading-Teams-Effective-Team-Cultures.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/YV6D7D3W92QU" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UMN-Preparing-to-Manage-Human-Resources.pdf" target="_blank" rel="noopener" aria-label="View the Preparing to Manage Human Resources certificate"><img src="assets/certificates/UMN-Preparing-to-Manage-Human-Resources.webp" alt="Preparing to Manage Human Resources certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/umn.webp" alt="University of Minnesota" title="University of Minnesota" width="64" height="64" loading="lazy"></div>
+                <h3>Preparing to Manage Human Resources</h3>
+                <p class="cmeta">University of Minnesota · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UMN-Preparing-to-Manage-Human-Resources.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/PYWBXZMMFBF9" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UMich-Inspiring-and-Motivating-Individuals.pdf" target="_blank" rel="noopener" aria-label="View the Inspiring and Motivating Individuals certificate"><img src="assets/certificates/UMich-Inspiring-and-Motivating-Individuals.webp" alt="Inspiring and Motivating Individuals certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/umich.webp" alt="University of Michigan" title="University of Michigan" width="64" height="64" loading="lazy"></div>
+                <h3>Inspiring and Motivating Individuals</h3>
+                <p class="cmeta">University of Michigan · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UMich-Inspiring-and-Motivating-Individuals.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/U396YC2F223N" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Leading-Teams-Developing-as-a-Leader.pdf" target="_blank" rel="noopener" aria-label="View the Leading Teams: Developing as a Leader certificate"><img src="assets/certificates/UIUC-Leading-Teams-Developing-as-a-Leader.webp" alt="Leading Teams: Developing as a Leader certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/uiuc.webp" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" width="64" height="64" loading="lazy"></div>
+                <h3>Leading Teams: Developing as a Leader</h3>
+                <p class="cmeta">University of Illinois Urbana-Champaign · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UIUC-Leading-Teams-Developing-as-a-Leader.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/4K49ZXDYLEX7" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Yale-Financial-Markets.pdf" target="_blank" rel="noopener" aria-label="View the Financial Markets certificate"><img src="assets/certificates/Yale-Financial-Markets.webp" alt="Financial Markets certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/yale.webp" alt="Yale University" title="Yale University" width="64" height="64" loading="lazy"></div>
+                <h3>Financial Markets</h3>
+                <p class="cmeta">Yale University · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Yale-Financial-Markets.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/ATXCE7BGQYXQ" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/GeorgiaTech-Supply-Chain-Principles.pdf" target="_blank" rel="noopener" aria-label="View the Supply Chain Principles certificate"><img src="assets/certificates/GeorgiaTech-Supply-Chain-Principles.webp" alt="Supply Chain Principles certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/gatech.webp" alt="Georgia Tech" title="Georgia Tech" width="64" height="64" loading="lazy"></div>
+                <h3>Supply Chain Principles</h3>
+                <p class="cmeta">Georgia Tech · Feb 2024</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/GeorgiaTech-Supply-Chain-Principles.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/MW4ZVJDYZCGW" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="biz">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UNC-Positive-Psychology.pdf" target="_blank" rel="noopener" aria-label="View the Positive Psychology certificate"><img src="assets/certificates/UNC-Positive-Psychology.webp" alt="Positive Psychology certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/unc.webp" alt="UNC Chapel Hill" title="UNC Chapel Hill" width="64" height="64" loading="lazy"></div>
+                <h3>Positive Psychology</h3>
+                <p class="cmeta">UNC Chapel Hill · Dec 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/UNC-Positive-Psychology.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/LHJRJ4FB7GLN" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="mkt">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Meta-Social-Media-Management.pdf" target="_blank" rel="noopener" aria-label="View the Social Media Management certificate"><img src="assets/certificates/Meta-Social-Media-Management.webp" alt="Social Media Management certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/meta.webp" alt="Meta" title="Meta" width="64" height="64" loading="lazy"></div>
+                <h3>Social Media Management</h3>
+                <p class="cmeta">Meta · Sep 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Meta-Social-Media-Management.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/3QCSH6VWGVJB" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="mkt">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Northwestern-Content-Strategy-Engaging-Audiences.pdf" target="_blank" rel="noopener" aria-label="View the Content Strategy for Professionals: Engaging Audiences certificate"><img src="assets/certificates/Northwestern-Content-Strategy-Engaging-Audiences.webp" alt="Content Strategy for Professionals: Engaging Audiences certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/northwestern.webp" alt="Northwestern University" title="Northwestern University" width="64" height="64" loading="lazy"></div>
+                <h3>Content Strategy for Professionals: Engaging Audiences</h3>
+                <p class="cmeta">Northwestern University · Aug 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Northwestern-Content-Strategy-Engaging-Audiences.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/K3DS495PQT6E" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="mkt">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Northwestern-Content-Strategy-Expanding-Reach.pdf" target="_blank" rel="noopener" aria-label="View the Content Strategy for Professionals: Expanding Your Content’s Reach certificate"><img src="assets/certificates/Northwestern-Content-Strategy-Expanding-Reach.webp" alt="Content Strategy for Professionals: Expanding Your Content’s Reach certificate" width="560" height="433" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Coursera</span><img class="clogo" src="assets/certificates/logos/northwestern.webp" alt="Northwestern University" title="Northwestern University" width="64" height="64" loading="lazy"></div>
+                <h3>Content Strategy for Professionals: Expanding Your Content’s Reach</h3>
+                <p class="cmeta">Northwestern University · Aug 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Northwestern-Content-Strategy-Expanding-Reach.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://coursera.org/verify/9UHMCDXZ5V2S" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="mkt">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Digital-Garage-Digital-Marketing.pdf" target="_blank" rel="noopener" aria-label="View the The Fundamentals of Digital Marketing certificate"><img src="assets/certificates/Google-Digital-Garage-Digital-Marketing.webp" alt="The Fundamentals of Digital Marketing certificate" width="560" height="396" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · Google Digital Garage</span><img class="clogo" src="assets/certificates/logos/google.webp" alt="Google Digital Garage" title="Google Digital Garage" width="64" height="64" loading="lazy"></div>
+                <h3>The Fundamentals of Digital Marketing</h3>
+                <p class="cmeta">Google Digital Garage · Jul 2023</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/Google-Digital-Garage-Digital-Marketing.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://learndigital.withgoogle.com/link/1qsdpcedm9s" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="mkt">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/DigiSkills-Freelancing.pdf" target="_blank" rel="noopener" aria-label="View the Freelancing certificate"><img src="assets/certificates/DigiSkills-Freelancing.webp" alt="Freelancing certificate" width="560" height="396" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · DigiSkills</span><img class="clogo" src="assets/certificates/logos/digiskills.webp" alt="DigiSkills.pk, Govt. of Pakistan" title="DigiSkills.pk, Govt. of Pakistan" width="64" height="64" loading="lazy"></div>
+                <h3>Freelancing</h3>
+                <p class="cmeta">DigiSkills.pk, Govt. of Pakistan · Jun 2020</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/DigiSkills-Freelancing.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://digiskills.pk/verify" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ccard" data-cat="mkt">
+              <a class="cthumb" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/DigiSkills-Graphic-Design.pdf" target="_blank" rel="noopener" aria-label="View the Graphic Design certificate"><img src="assets/certificates/DigiSkills-Graphic-Design.webp" alt="Graphic Design certificate" width="560" height="396" loading="lazy"></a>
+              <div class="cbody">
+                <div class="chead"><span class="ctype">Course · DigiSkills</span><img class="clogo" src="assets/certificates/logos/digiskills.webp" alt="DigiSkills.pk, Govt. of Pakistan" title="DigiSkills.pk, Govt. of Pakistan" width="64" height="64" loading="lazy"></div>
+                <h3>Graphic Design</h3>
+                <p class="cmeta">DigiSkills.pk, Govt. of Pakistan · Jun 2020</p>
+                <div class="cactions">
+                  <a class="btn primary" href="https://github.com/FaizanSSDQ/Certificates/blob/main/PDF%20Certificates/DigiSkills-Graphic-Design.pdf" target="_blank" rel="noopener">View certificate</a>
+                  <a class="verify" href="https://digiskills.pk/verify" target="_blank" rel="noopener">Verify credential ↗</a>
+                </div>
+              </div>
+            </article>
           </div>
           <h2 style="margin-top:34px">Awards &amp; scholarships</h2>
           <p class="section-intro">Quaid-i-Azam University, Islamabad.</p>
@@ -1095,15 +2068,19 @@
       show(location.hash.slice(1), true);
       window.addEventListener("load", function () { window.scrollTo(0, 0); });
 
-      var buttons = Array.prototype.slice.call(document.querySelectorAll(".filters button"));
-      var cards = Array.prototype.slice.call(document.querySelectorAll(".proj"));
-      buttons.forEach(function (b) {
-        b.addEventListener("click", function () {
-          var f = b.getAttribute("data-filter");
-          buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          cards.forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-cat") === f); });
+      function filterGroup(buttonSel, cardSel) {
+        var buttons = Array.prototype.slice.call(document.querySelectorAll(buttonSel));
+        var cards = Array.prototype.slice.call(document.querySelectorAll(cardSel));
+        buttons.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var f = b.getAttribute("data-filter");
+            buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            cards.forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-cat") === f); });
+          });
         });
-      });
+      }
+      filterGroup(".filters:not(.cert-filters) button", ".proj");
+      filterGroup(".cert-filters button", ".cgrid.courses .ccard");
     })();
   </script>
 </body>
