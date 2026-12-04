@@ -633,7 +633,7 @@
       <div class="wrap">
         <div class="block">
           <h2>Projects</h2>
-          <p class="section-intro">Health band firmware on Nordic nRF52; STM32 and ESP32 firmware built around real peripherals; MATLAB signal processing and Python simulations for autonomous driving.</p>
+          <p class="section-intro">Health band and battery-monitoring firmware on Nordic nRF52/nRF54; STM32 and ESP32 firmware built around real peripherals; MATLAB signal processing and Python simulations for autonomous driving.</p>
 
           <h3 class="sub-h">Health band &amp; BLE wearables</h3>
           <p class="section-intro">Designed for a health band project on the nRF52840 with Zephyr RTOS. The folder structure
@@ -672,17 +672,17 @@
           </div>
 
           <h3 class="sub-h">Embedded, signal processing &amp; autonomous driving</h3>
-          <p class="section-intro">nRF52 power-system firmware with Zephyr and BLE; STM32 and ESP32 firmware built around real peripherals (timers,
+          <p class="section-intro">Nordic nRF52/nRF54 power and battery-monitoring firmware with Zephyr, BLE and hardware security; STM32 and ESP32 firmware built around real peripherals (timers,
             DMA, ADC, DAC, PWM, Wi-Fi) with FreeRTOS where it fits; MATLAB signal-processing projects that also run in GNU Octave; and Python
             simulations for autonomous driving. Every project has tests, continuous integration and a README that explains
             the design, the measurements and how to run it.</p>
 
           <div class="filters" role="group" aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true">All (22)</button>
-            <button type="button" data-filter="power" aria-pressed="false">nRF52 · power systems (1)</button>
+            <button type="button" data-filter="all" aria-pressed="true">All (24)</button>
+            <button type="button" data-filter="power" aria-pressed="false">Nordic · power &amp; batteries (2)</button>
             <button type="button" data-filter="dsp" aria-pressed="false">STM32 · instruments &amp; DSP (4)</button>
             <button type="button" data-filter="rtos" aria-pressed="false">STM32 · FreeRTOS (3)</button>
-            <button type="button" data-filter="esp32" aria-pressed="false">ESP32 · Wi-Fi &amp; IoT (6)</button>
+            <button type="button" data-filter="esp32" aria-pressed="false">ESP32 · Wi-Fi &amp; IoT (7)</button>
             <button type="button" data-filter="matlab" aria-pressed="false">MATLAB · DSP &amp; wearables (5)</button>
             <button type="button" data-filter="python" aria-pressed="false">Python · autonomous driving (3)</button>
           </div>
@@ -696,6 +696,16 @@
                 <p>Powers two 5 V field sensors on their own schedules from a solar-charged Li-ion cell: rail sequencing, inrush blanking, three protection layers, exponential back-off, SoC-based load shedding and BLE control.</p>
                 <div class="tags"><span class="tag">Zephyr</span><span class="tag">TP4586 + INA3221</span><span class="tag">Coulomb counting</span><span class="tag">BLE GATT</span></div>
                 <div class="foot"><span class="facts"><span><b>410</b> host checks</span><span><b>96 h</b> field sim</span></span><a href="https://github.com/FaizanSSDQ/Embedded-Power-Systems/tree/main/field-sensor-power-hub">Code &amp; docs →</a></div>
+              </div>
+            </article>
+            <article class="proj" data-cat="power">
+              <a class="shot" href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/nrf52/cellwatch-quad-battery-monitor"><img src="assets/projects/cellwatch-pcb.png" alt="CellWatch PCB top view with four battery slots" loading="lazy"></a>
+              <div class="body">
+                <div class="board">nRF54LM20A &middot; 4&times; MAX17262 &middot; Security &amp; AI</div>
+                <h3><a href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/nrf52/cellwatch-quad-battery-monitor">CellWatch: Secure 4-Battery Monitor with On-Device AI</a></h3>
+                <p>Four fuel gauges behind an I&sup2;C switch, BLE commands and Wi-Fi uploads to Firebase. A CRACEN/KMU identity key signs a SHA-256 hash chain of all data, per-battery AI predicts charge, resistance and remaining life, and DPPI cuts the Wi-Fi power in hardware.</p>
+                <div class="tags"><span class="tag">Zephyr</span><span class="tag">CRACEN + KMU</span><span class="tag">DPPI</span><span class="tag">On-device AI</span><span class="tag">Firebase</span></div>
+                <div class="foot"><span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code on request</span><a href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/nrf52/cellwatch-quad-battery-monitor">Showcase &amp; docs &rarr;</a></div>
               </div>
             </article>
 
@@ -839,6 +849,16 @@
                 <p>8 channels at up to 2 MS/s sampled on a dedicated core, triggers with pre-trigger history, UART and I²C decoding and a browser viewer with VCD export.</p>
                 <div class="tags"><span class="tag">IRAM sampling</span><span class="tag">Triggers</span><span class="tag">UART / I²C</span><span class="tag">VCD</span></div>
                 <div class="foot"><span class="facts"><span><b>53</b> host checks</span></span><a href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/esp32/wifi-logic-analyzer">Code &amp; docs →</a></div>
+              </div>
+            </article>
+            <article class="proj" data-cat="esp32">
+              <a class="shot" href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/esp32/multi-battery-monitor-esp32c3"><img src="assets/projects/esp32c3-battery.png" alt="ESP32-C3 multi-battery monitor connection diagram" loading="lazy"></a>
+              <div class="body">
+                <div class="board">ESP32-C3 &middot; ESP-IDF &middot; 4&times; MAX17262</div>
+                <h3><a href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/esp32/multi-battery-monitor-esp32c3">Multi-Battery Monitor on ESP32-C3</a></h3>
+                <p>Single-chip version of the battery monitor: NimBLE command interface, direct HTTPS uploads to Firebase with certificate checking, a LAN web dashboard and on-device AI per battery.</p>
+                <div class="tags"><span class="tag">ESP-IDF</span><span class="tag">NimBLE</span><span class="tag">HTTPS</span><span class="tag">Web dashboard</span></div>
+                <div class="foot"><span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code on request</span><a href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/esp32/multi-battery-monitor-esp32c3">Showcase &amp; docs &rarr;</a></div>
               </div>
             </article>
 
