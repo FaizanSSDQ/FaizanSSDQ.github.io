@@ -678,9 +678,9 @@
             the design, the measurements and how to run it.</p>
 
           <div class="filters" role="group" aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true">All (24)</button>
+            <button type="button" data-filter="all" aria-pressed="true">All (25)</button>
             <button type="button" data-filter="power" aria-pressed="false">Nordic · power &amp; batteries (2)</button>
-            <button type="button" data-filter="dsp" aria-pressed="false">STM32 · instruments &amp; DSP (4)</button>
+            <button type="button" data-filter="dsp" aria-pressed="false">STM32 · instruments, DSP &amp; comms (5)</button>
             <button type="button" data-filter="rtos" aria-pressed="false">STM32 · FreeRTOS (3)</button>
             <button type="button" data-filter="esp32" aria-pressed="false">ESP32 · Wi-Fi &amp; IoT (7)</button>
             <button type="button" data-filter="matlab" aria-pressed="false">MATLAB · DSP &amp; wearables (5)</button>
@@ -750,6 +750,16 @@
                 <p>Timer-triggered ADC scan into a ping-pong DMA buffer, integer statistics per block, CRC-protected UART DMA telemetry and a Python live viewer.</p>
                 <div class="tags"><span class="tag">ADC scan</span><span class="tag">Ping-pong DMA</span><span class="tag">CRC-16</span><span class="tag">Live viewer</span></div>
                 <div class="foot"><span class="facts"><span><b>41</b> host checks</span></span><a href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/stm32/dual-channel-adc-dma-sampler">Code &amp; docs →</a></div>
+              </div>
+            </article>
+            <article class="proj" data-cat="dsp">
+              <a class="shot" href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/stm32/bluetooth-full-duplex-network"><img src="assets/projects/btnet-network.png" alt="BTNet three-node Bluetooth network: STM32 hub, HC-05 modules, ESP32 node" loading="lazy"></a>
+              <div class="body">
+                <div class="board">2&times; NUCLEO-F103RB &middot; 3&times; HC-05 &middot; ESP32</div>
+                <h3><a href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/stm32/bluetooth-full-duplex-network">BTNet: Full-Duplex Bluetooth Network</a></h3>
+                <p>An STM32 hub routes messages, commands and whole files between HC-05 links and an ESP32 over three DMA UARTs: COBS + CRC-16 frames, Go-Back-N retransmission, XMODEM upload relayed and CRC-32 verified, HC-05s provisioned by firmware.</p>
+                <div class="tags"><span class="tag">UART DMA</span><span class="tag">Go-Back-N ARQ</span><span class="tag">Routing</span><span class="tag">HC-05 + ESP32</span></div>
+                <div class="foot"><span class="facts"><span><b>31,823</b> host checks</span><span><b>3-node</b> lossy sim</span></span><a href="https://github.com/FaizanSSDQ/Automation-and-Signal-Processing-Projects/tree/main/stm32/bluetooth-full-duplex-network">Code &amp; docs &rarr;</a></div>
               </div>
             </article>
 
