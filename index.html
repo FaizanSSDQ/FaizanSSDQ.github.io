@@ -520,24 +520,32 @@
         </div>
 
         <div class="block">
-          <h2>Health band &amp; BLE wearables</h2>
-          <p class="section-intro">Firmware designed for a health band on the nRF52840 with Zephyr RTOS.</p>
+          <h2>Health wearables &amp; BLE</h2>
+          <p class="section-intro">Biopotential (ECG), motion and wear sensing streamed over Bluetooth LE, on the nRF52840 with Zephyr RTOS.</p>
           <div class="pills">
-            <a class="pill" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/motioncore-imu-healthband">
+            <a class="pill" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/ecg-biopotential-ble-acquisition">
+              <div class="txt">
+                <div class="kicker">nRF52840 · TI AFE1594 · Bluetooth LE</div>
+                <h3>Wearable ECG acquisition and BLE transmission</h3>
+                <p>A 24-bit, 4-channel biopotential front end streamed over BLE in CRC-checked frames with electrode contact, battery and link health.</p>
+              </div>
+              <div class="pic"><img src="assets/projects/ecg-biopotential.png" alt="Biopotential acquisition and BLE transmission system diagram" loading="lazy"></div>
+            </a>
+            <a class="pill" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/imu-motion-sensing-bmi270">
               <div class="txt">
                 <div class="kicker">nRF52840 · Zephyr · IMU</div>
-                <h3>MotionCore: wrist-motion intelligence</h3>
+                <h3>IMU motion sensing for a health band</h3>
                 <p>A 6-axis IMU streamed at up to 1600 Hz with exact sensor timestamps, a live 3D monitor, sensor fusion and shock and free-fall detection.</p>
               </div>
-              <div class="pic"><img src="assets/projects/motioncore.webp" alt="MotionCore 3D orientation view" loading="lazy"></div>
+              <div class="pic"><img src="assets/projects/motioncore.webp" alt="IMU monitor: 3D orientation view" loading="lazy"></div>
             </a>
-            <a class="pill" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/skinsense-optical-wear-detection">
+            <a class="pill" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/optical-wear-detection-rpr0720">
               <div class="txt">
                 <div class="kicker">nRF52840 · Bluetooth LE · optical</div>
-                <h3>SkinSense: optical wear detection</h3>
+                <h3>Optical wear detection for a health band</h3>
                 <p>Infrared proximity sensing for on-wrist detection and skin contact, controlled and streamed over a custom BLE service.</p>
               </div>
-              <div class="pic"><img src="assets/projects/skinsense.webp" alt="SkinSense wear-detection illustration" loading="lazy"></div>
+              <div class="pic"><img src="assets/projects/skinsense.webp" alt="Optical wear-detection illustration" loading="lazy"></div>
             </a>
           </div>
         </div>
@@ -635,15 +643,31 @@
           <h2>Projects</h2>
           <p class="section-intro">Health band and battery-monitoring firmware on Nordic nRF52/nRF54; STM32 and ESP32 firmware built around real peripherals; MATLAB signal processing and Python simulations for autonomous driving.</p>
 
-          <h3 class="sub-h">Health band &amp; BLE wearables</h3>
-          <p class="section-intro">Designed for a health band project on the nRF52840 with Zephyr RTOS. The folder structure
-            is public; the source code is available on request.</p>
+          <h3 class="sub-h">Health wearables &amp; BLE</h3>
+          <p class="section-intro">Biopotential, motion and wear sensing on the nRF52840 with Zephyr RTOS, collected with the
+            <a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/matlab-health-dsp">health DSP in MATLAB</a> in
+            <a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices">Health-BLE-Wearable-Devices</a>. Documentation is public; the firmware source code is available on request.</p>
           <div class="wear-grid">
             <article class="wear">
-              <a class="shot" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/motioncore-imu-healthband"><img src="assets/projects/motioncore.webp" alt="MotionCore Monitor showing the live 3D orientation of the sensor board" loading="lazy"></a>
+              <a class="shot" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/ecg-biopotential-ble-acquisition"><img src="assets/projects/ecg-biopotential.png" alt="System diagram: electrodes, TI AFE1594, nRF52840, Bluetooth LE, local receiver" loading="lazy"></a>
+              <div class="body">
+                <div class="board">nRF52840 · Zephyr · TI AFE1594 · Bluetooth LE</div>
+                <h3><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/ecg-biopotential-ble-acquisition">Wearable Biopotential (ECG) Acquisition</a><small>Data acquisition and BLE transmission</small></h3>
+                <p>A 24-bit, 4-channel biopotential front end (ECG leads I, II, III, chest patch, EMG) read through its FIFO
+                  and streamed over Bluetooth LE to a local receiver, with electrode contact, battery and link health in every frame.</p>
+                <ul>
+                  <li>FIFO burst reads on the watermark interrupt; checksum, timestamp and lead-off checks on every frame</li>
+                  <li>514-byte CRC-8 frames of 50 samples; 16-byte status frames while the electrodes are off (32× less airtime)</li>
+                  <li>ASCII command set: montages, gain and mux per channel, lead-off, test signals, sleep; Python receiver; 233 host tests</li>
+                </ul>
+                <div class="foot"><span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code on request</span><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/ecg-biopotential-ble-acquisition">Showcase &amp; structure →</a></div>
+              </div>
+            </article>
+            <article class="wear">
+              <a class="shot" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/imu-motion-sensing-bmi270"><img src="assets/projects/motioncore.webp" alt="IMU Monitor showing the live 3D orientation of the sensor board" loading="lazy"></a>
               <div class="body">
                 <div class="board">nRF52840 · Zephyr · Bosch BMI270</div>
-                <h3><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/motioncore-imu-healthband">MotionCore</a><small>Wrist-motion intelligence for health bands</small></h3>
+                <h3><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/imu-motion-sensing-bmi270">IMU Motion Sensing</a><small>Wrist-motion engine for a health band</small></h3>
                 <p>The motion engine behind wake-on-wrist, activity state and fall alerts: a 6-axis IMU sampled at up to
                   1600 Hz through the sensor's own FIFO, with exact sensor timestamps and live loss counters.</p>
                 <ul>
@@ -651,14 +675,14 @@
                   <li>Desktop monitor: live 3D orientation, Mahony sensor fusion, instrument dials</li>
                   <li>Still, moving, shock and free-fall detection; 6-position calibration; CSV recording</li>
                 </ul>
-                <div class="foot"><span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code on request</span><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/motioncore-imu-healthband">Showcase &amp; structure →</a></div>
+                <div class="foot"><span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code on request</span><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/imu-motion-sensing-bmi270">Showcase &amp; structure →</a></div>
               </div>
             </article>
             <article class="wear">
-              <a class="shot" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/skinsense-optical-wear-detection"><img src="assets/projects/skinsense.webp" alt="Illustration of infrared wear detection on the wrist" loading="lazy"></a>
+              <a class="shot" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/optical-wear-detection-rpr0720"><img src="assets/projects/skinsense.webp" alt="Illustration of infrared wear detection on the wrist" loading="lazy"></a>
               <div class="body">
                 <div class="board">nRF52840 · Zephyr · Bluetooth LE · ROHM RPR-0720</div>
-                <h3><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/skinsense-optical-wear-detection">SkinSense</a><small>Optical wear detection for health bands</small></h3>
+                <h3><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/optical-wear-detection-rpr0720">Optical Wear Detection</a><small>IR proximity sensing for a health band</small></h3>
                 <p>Infrared proximity sensing that knows when the band is on the wrist and how well it sits on the skin, so
                   optical health measurements run only when they can be trusted, and battery is saved when they cannot.</p>
                 <ul>
@@ -666,10 +690,24 @@
                   <li>Custom BLE GATT service for streaming and commands; same shell over UART and RTT</li>
                   <li>Hot-plug detection with I²C bus recovery, distance calibration, desktop studio</li>
                 </ul>
-                <div class="foot"><span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code on request</span><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/skinsense-optical-wear-detection">Showcase &amp; structure →</a></div>
+                <div class="foot"><span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code on request</span><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/optical-wear-detection-rpr0720">Showcase &amp; structure →</a></div>
               </div>
             </article>
-          </div>
+            <article class="wear">
+              <a class="shot" href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/matlab-health-dsp"><img src="assets/projects/matlab-ppg.webp" alt="Heart-rate tracks with and without motion-artefact removal" loading="lazy"></a>
+              <div class="body">
+                <div class="board">MATLAB · GNU Octave · no toolboxes</div>
+                <h3><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/matlab-health-dsp">Health DSP in MATLAB</a><small>Heart rate, orientation and the BLE radio</small></h3>
+                <p>The algorithms behind a health band, tested against exact ground truth: optical heart rate under motion,
+                  sensor fusion that tells it when the wrist is still, and the Bluetooth LE physical layer that carries the data.</p>
+                <ul>
+                  <li>Wrist PPG heart rate with accelerometer-fed NLMS artefact removal: 47.5 → 0.1 bpm error while running</li>
+                  <li>Complementary, Mahony and Madgwick fusion compared (Mahony 1.05° tilt RMS); fall detection</li>
+                  <li>Bluetooth LE 1M PHY: GFSK modem, CRC-24, whitening, sync; 0.1 % BER at 11.6 dB Eb/N0</li>
+                </ul>
+                <div class="foot"><span class="facts"><span><b>51</b> tests</span></span><a href="https://github.com/FaizanSSDQ/Health-BLE-Wearable-Devices/tree/main/matlab-health-dsp">Code &amp; docs →</a></div>
+              </div>
+            </article>          </div>
 
           <h3 class="sub-h">Embedded, signal processing &amp; autonomous driving</h3>
           <p class="section-intro">Nordic nRF52/nRF54 power and battery-monitoring firmware with Zephyr, BLE and hardware security; STM32 and ESP32 firmware built around real peripherals (timers,
